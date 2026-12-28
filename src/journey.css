@@ -1,0 +1,835 @@
+/* Home page scroll story.
+   The first half is a normal, readable page. The media query further down turns
+   it into the scroll story; engine.ts uses the same query, keep them in step. */
+
+.journey {
+  position: relative;
+}
+.journey h2,
+.journey h3 {
+  text-wrap: balance;
+}
+.j-canvas {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+.j-act,
+.j-services-head,
+.j-marquee {
+  position: relative;
+}
+.j-solid {
+  background: var(--background);
+}
+.j-label {
+  display: block;
+  margin-bottom: 1rem;
+  font: 400 0.75rem/1.5 var(--font-sans);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.j-stage {
+  position: relative;
+  padding: 6rem max(1.5rem, calc((100vw - 77rem) / 2));
+}
+.j-rail,
+.j-meter {
+  display: none;
+}
+
+.j-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 24%, transparent);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.j-button:hover {
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+.j-button-solid,
+.j-button-solid:hover {
+  background: var(--foreground);
+  color: var(--background);
+}
+.j-button-solid:hover {
+  box-shadow: var(--shadow-prism);
+}
+.j-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 35%, transparent);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.journey :is(a, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+/* 1. The star */
+.journey .optics {
+  --beam: 1;
+  margin-inline: auto;
+}
+.journey :is(.incident-light, .spectral-light) {
+  opacity: calc(0.82 * var(--beam));
+  will-change: transform;
+}
+.light .journey .spectral-light {
+  opacity: calc(0.67 * var(--beam));
+}
+.journey[data-ready] .j-hero .glass-fallback {
+  display: none;
+}
+.j-hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-block: 7rem 5.5rem;
+  overflow: hidden;
+  overflow: clip;
+}
+.j-hero > p {
+  margin-inline: auto;
+}
+.j-hero .optics {
+  flex: none;
+  margin-block: auto;
+}
+.j-hero-copy {
+  display: grid;
+  gap: 1.5rem;
+}
+.j-lede {
+  max-width: 34rem;
+  font-size: clamp(0.95rem, 0.75rem + 0.6vw, 1.2rem);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--foreground) 82%, transparent);
+}
+.j-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.j-cue {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.j-cue i {
+  width: 1px;
+  height: 2.75rem;
+  background: linear-gradient(var(--foreground), transparent);
+}
+@media (min-width: 768px) {
+  .j-hero-copy {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+  }
+  .j-actions {
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 639px) {
+  .j-hero {
+    padding-block: 6rem 4.5rem;
+  }
+  .j-hero .j-label {
+    margin-bottom: 0.6rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+  }
+  .j-hero .j-button {
+    flex: 1;
+    padding-inline: 0.75rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+  }
+  .j-cue i {
+    height: 1.75rem;
+  }
+}
+
+/* 2. Inside */
+.j-inside {
+  display: grid;
+  gap: 5rem;
+  text-align: center;
+}
+.j-huge,
+.j-big {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.j-huge {
+  font-size: clamp(3.4rem, 11vw, 10rem);
+  line-height: 0.95;
+}
+.j-huge em {
+  display: inline-block;
+  padding-right: 0.16em;
+  font-weight: 300;
+}
+.j-big {
+  font-size: clamp(2.1rem, 5.6vw, 5rem);
+  line-height: 1.05;
+}
+.j-small {
+  margin-block: 1.25rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+  color: var(--muted-foreground);
+}
+.j-scatter span {
+  display: block;
+}
+.j-pairs {
+  width: min(86vw, 46rem);
+  margin-inline: auto;
+  text-align: left;
+}
+.j-pairs .refraction-row {
+  font-size: clamp(1.2rem, 3vw, 2.2rem);
+  padding-block: 1.4rem;
+}
+
+/* 3. The worlds */
+.j-worlds {
+  display: grid;
+  gap: 1.5rem;
+}
+.j-worlds-title {
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  line-height: 1.05;
+}
+.j-world {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+  align-items: end;
+}
+.j-card {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: var(--tint);
+}
+.j-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* As a normal page, slot each name right under its own images. */
+.j-captions {
+  display: contents;
+}
+.j-worlds-title {
+  order: -1;
+}
+.j-world {
+  order: calc(var(--i) * 2);
+}
+.j-captions > li {
+  order: calc(var(--i) * 2 + 1);
+  margin-bottom: 2.5rem;
+}
+.j-captions h3 {
+  font-size: clamp(2.3rem, 5.4vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.j-captions p {
+  margin-top: 0.8rem;
+  color: color-mix(in srgb, var(--foreground) 78%, transparent);
+}
+.j-count {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+  font: 500 0.85rem var(--font-display);
+  letter-spacing: 0.12em;
+}
+.j-count i {
+  width: 2.5rem;
+  height: 2px;
+  background: var(--tint);
+}
+
+/* 4. The refraction */
+.j-method-head h2,
+.j-services-head h2 {
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 5vw, 4.4rem);
+  line-height: 1;
+}
+.j-steps {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+.j-steps h3 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  line-height: 1;
+}
+.j-steps p {
+  max-width: 30rem;
+  margin-top: 0.9rem;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+}
+
+/* 5. The spectrum */
+.j-services-head {
+  padding: clamp(6rem, 16vh, 10rem) max(1.5rem, calc((100vw - 77rem) / 2)) clamp(3rem, 8vh, 5rem);
+}
+.j-services-head h2 {
+  max-width: 16ch;
+}
+.j-deck {
+  --strip: 56;
+  padding: 0;
+}
+.j-deck article {
+  position: relative;
+  overflow: hidden;
+  min-height: 18rem;
+  background: var(--band);
+  color: #090b12;
+}
+.j-deck header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: 56px;
+  padding-inline: max(1.5rem, calc((100vw - 77rem) / 2));
+}
+.j-deck header span {
+  width: 2rem;
+  font: 500 0.85rem var(--font-display);
+}
+.j-deck h3 {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.j-deck article > p {
+  position: relative;
+  z-index: 1;
+  max-width: 21ch;
+  margin: 1.5rem max(1.5rem, calc((100vw - 77rem) / 2));
+  font: 500 clamp(1.7rem, 4.6vw, 4.2rem)/1.06 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.j-deck article > i {
+  position: absolute;
+  top: 56px;
+  right: -8vmin;
+  width: min(62vmin, 34rem);
+  aspect-ratio: 1;
+  background: rgb(255 255 255 / 38%);
+  mask: url("/images/symbol-black.svg") center / 125% no-repeat;
+  transform: rotate(var(--spin, 0deg));
+}
+.j-marquee {
+  overflow: hidden;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* 6. Manifesto */
+.j-inks {
+  display: grid;
+  isolation: isolate;
+}
+.j-inks > * {
+  grid-area: 1 / 1;
+  font: 500 clamp(2.5rem, 7.6vw, 7.2rem)/0.98 var(--font-display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: var(--foreground);
+}
+.j-inks > span {
+  display: none;
+}
+.j-manifesto-copy {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+}
+.j-manifesto-copy p + p {
+  color: var(--muted-foreground);
+}
+@media (min-width: 768px) {
+  .j-manifesto-copy {
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+  }
+}
+
+/* 7. Your vision */
+.j-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 5svh, 3.5rem);
+  min-height: 100svh;
+  text-align: center;
+  overflow: hidden;
+  overflow: clip;
+}
+.j-final .optics {
+  flex: none;
+  width: min(46vw, 30svh, 330px);
+}
+.j-final h2 {
+  max-width: 17ch;
+  margin-inline: auto;
+  font-size: clamp(2.3rem, 5.8vw, 5rem);
+  line-height: 1.03;
+}
+.j-final-text {
+  max-width: 36rem;
+  margin: 1.5rem auto 2rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+}
+
+/* Stop off-screen loops (moving words) from costing anything. */
+.j-marquee {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 5rem;
+}
+/* The phone GPU has better things to do than blend invisible grain. */
+@media (pointer: coarse) {
+  .theme-mouse-glow,
+  .noise::before {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 480px) {
+  .j-canvas {
+    position: fixed;
+  }
+  .journey[data-ready] .glass-fallback {
+    display: none;
+  }
+  .j-act {
+    height: calc(var(--length) * 1svh);
+  }
+  .j-act .j-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+    overflow: clip;
+  }
+  /* Start each act exactly where the previous one lets go. */
+  .j-joined {
+    margin-top: -100svh;
+    pointer-events: none;
+  }
+  [data-act="hero"] {
+    --length: 260;
+  }
+  [data-act="inside"] {
+    --length: 460;
+  }
+  [data-act="worlds"] {
+    --length: calc(100 + 95 * var(--count));
+  }
+  [data-act="method"] {
+    --length: 560;
+  }
+  [data-act="services"] {
+    --length: 460;
+  }
+  [data-act="manifesto"] {
+    --length: 220;
+  }
+  [data-act="final"] {
+    --length: 170;
+  }
+
+  .j-beat,
+  .j-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity;
+  }
+  .j-beat {
+    width: min(88vw, 74rem);
+  }
+  .j-beat a {
+    pointer-events: auto;
+  }
+  .j-beat[data-hidden] a {
+    pointer-events: none;
+  }
+  .j-scatter span:nth-child(1) {
+    transform: translateX(calc(-9vw * var(--lit, 0)));
+  }
+  .j-scatter span:nth-child(2) {
+    transform: translateX(calc(9vw * var(--lit, 0)));
+  }
+  .j-scatter span:nth-child(3) {
+    transform: translateX(calc(-2vw * var(--lit, 0)));
+  }
+  .j-beat .refraction-in {
+    transform: scaleX(clamp(0, var(--lit, 0) * 2, 1));
+  }
+  .j-beat .refraction-out {
+    transform: scaleX(clamp(0, var(--lit, 0) * 2 - 1, 1));
+  }
+
+  .j-worlds {
+    display: block;
+  }
+  .j-world {
+    position: absolute;
+    inset: 0;
+    display: block;
+    visibility: hidden;
+  }
+  .j-world[data-near] {
+    visibility: visible;
+  }
+  .j-card {
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 70%);
+  }
+  .j-card:not([data-hidden]) {
+    pointer-events: auto;
+  }
+  .j-card-1 {
+    width: min(48svh, 34vw);
+  }
+  .j-card-2 {
+    width: min(25svh, 17vw);
+  }
+  .j-card-3 {
+    width: min(27svh, 18vw);
+  }
+  .j-worlds-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .j-captions {
+    position: absolute;
+    z-index: 20;
+    display: grid;
+    left: max(1.5rem, calc((100vw - 77rem) / 2));
+    bottom: 9svh;
+    width: min(38rem, 44vw);
+  }
+  :is(.j-captions, .j-steps) > li {
+    grid-area: 1 / 1;
+    align-self: end;
+    margin: 0;
+    pointer-events: none;
+  }
+  :is(.j-captions, .j-steps) > li[data-on] {
+    pointer-events: auto;
+  }
+  :is(.j-captions, .j-steps) > li > * {
+    opacity: 0;
+    transform: translateY(-1.6rem);
+    transition:
+      opacity 0.22s,
+      transform 0.22s ease-in;
+  }
+  :is(.j-captions, .j-steps) > li:not([data-on]) > * {
+    user-select: none;
+  }
+  :is(.j-captions, .j-steps) > li[data-on] > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s,
+      transform 0.8s var(--ease-cinematic);
+    animation: j-rise 0.8s var(--ease-cinematic) backwards;
+  }
+  :is(.j-captions, .j-steps) > li[data-on] > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  :is(.j-captions, .j-steps) > li[data-on] > :nth-child(n + 3) {
+    animation-delay: 0.12s;
+  }
+
+  .j-method {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .j-method-head {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition:
+      opacity 0.6s,
+      transform 0.9s var(--ease-cinematic);
+  }
+  [data-act="method"][data-on] .j-method-head {
+    opacity: 1;
+    transform: none;
+  }
+  .j-method-head,
+  .j-steps {
+    width: min(34rem, 44vw);
+  }
+  .j-method-head h2 {
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+  }
+  .j-steps {
+    margin-top: 8svh;
+  }
+  .j-steps > li {
+    align-self: start;
+  }
+  .j-step-intro p {
+    font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+    margin: 0;
+  }
+
+  .j-act .j-deck {
+    height: 100dvh;
+  }
+  .j-deck article {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  /* Keep the first title clear of the floating navbar. */
+  .j-deck article:first-child {
+    padding-top: 76px;
+  }
+  .j-deck article:first-child > i {
+    top: 132px;
+  }
+
+  .j-manifesto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .j-inks > * {
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+  .j-inks > span {
+    display: block;
+  }
+  .j-inks > :nth-child(1) {
+    color: #f00;
+  }
+  .j-inks > :nth-child(2) {
+    color: #0f0;
+  }
+  .j-inks > :nth-child(3) {
+    color: #00f;
+  }
+  .light .j-inks > * {
+    mix-blend-mode: multiply;
+  }
+  .light .j-inks > :nth-child(1) {
+    color: #0ff;
+  }
+  .light .j-inks > :nth-child(2) {
+    color: #f0f;
+  }
+  .light .j-inks > :nth-child(3) {
+    color: #ff0;
+  }
+
+  .j-meter {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0;
+    display: block;
+    height: 3px;
+    background: var(--gradient-prism);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  @media (min-width: 1120px) {
+    .j-rail {
+      position: fixed;
+      z-index: 40;
+      top: 50%;
+      right: 0.75rem;
+      display: grid;
+      transform: translateY(-50%);
+    }
+    .j-rail button {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+    .j-rail button::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 9px;
+      background: var(--foreground);
+      box-shadow: 0 0 0 1px var(--background);
+      opacity: 0.5;
+      transition:
+        transform 0.4s var(--ease-cinematic),
+        opacity 0.3s;
+    }
+    .j-rail button[aria-current]::before {
+      transform: scaleY(3.6);
+      opacity: 1;
+    }
+    .j-rail span {
+      position: absolute;
+      right: 100%;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      background: var(--foreground);
+      color: var(--background);
+      font-size: 0.7rem;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(0.4rem);
+      pointer-events: none;
+      transition:
+        opacity 0.2s,
+        transform 0.3s;
+    }
+    .j-rail button:is(:hover, :focus-visible) span {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .j-scatter span:nth-child(1) {
+      transform: translateX(calc(-5vw * var(--lit, 0)));
+    }
+    .j-scatter span:nth-child(2) {
+      transform: translateX(calc(5vw * var(--lit, 0)));
+    }
+    .j-card-1 {
+      width: min(64vw, 40svh);
+    }
+    .j-card-2 {
+      width: min(33vw, 21svh);
+    }
+    .j-card-3 {
+      width: min(36vw, 23svh);
+    }
+    .j-captions {
+      right: 1.5rem;
+      bottom: 6svh;
+      width: auto;
+    }
+    .j-captions h3 {
+      font-size: clamp(2.2rem, 10.5vw, 4rem);
+    }
+    .j-captions p {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .j-captions .j-link {
+      margin-top: 0.5rem;
+    }
+    .j-method {
+      justify-content: space-between;
+      padding-block: 6.5rem 9svh;
+    }
+    .j-method-head,
+    .j-steps {
+      width: 100%;
+    }
+    .j-method-head h2 {
+      font-size: clamp(1.7rem, 7.4vw, 3rem);
+    }
+    .j-method-head .j-label {
+      margin-bottom: 0.5rem;
+    }
+    .j-steps {
+      margin-top: 0;
+    }
+    .j-steps > li {
+      align-self: end;
+    }
+  }
+  @media (max-height: 700px) {
+    .j-card-3 {
+      width: min(28vw, 17svh);
+    }
+    .j-final {
+      padding-block: 5.5rem 1.5rem;
+      gap: 1rem;
+    }
+    .j-final .optics {
+      width: min(36vw, 20svh);
+    }
+    .j-final h2 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+    }
+    .j-final-text {
+      margin-block: 1rem 1.25rem;
+    }
+  }
+  @media (min-width: 900px) and (min-height: 700px) {
+    .j-deck {
+      --strip: 72;
+    }
+    .j-deck header {
+      height: 72px;
+    }
+    .j-deck h3 {
+      font-size: 2rem;
+    }
+  }
+}
+
+@keyframes j-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.2rem);
+  }
+}

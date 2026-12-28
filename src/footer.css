@@ -1,0 +1,256 @@
+/* The footer. As a normal page it is simply a bright spectrum panel; the media
+   query below adds the opening star. footerReveal.ts uses the same query. */
+
+.f-root {
+  position: relative;
+  color: #090b12;
+}
+.f-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+.f-logo,
+.f-flash {
+  display: none;
+}
+.f-world {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 12%, #ffe66b, transparent 46%),
+    radial-gradient(circle at 12% 88%, #91f27c, transparent 42%),
+    linear-gradient(115deg, #6fd7ff 8%, #ab90ff 46%, #ff7dbd 72%, #ffb04d);
+}
+.f-row {
+  position: relative;
+  left: 50%;
+  width: max-content;
+  font: 600 clamp(6rem, 25vh, 17rem)/1 var(--font-display);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 34%);
+  opacity: 0.28;
+  transform: translate3d(-50%, 0, 0);
+}
+.f-content {
+  position: relative;
+  padding: clamp(5rem, 14vh, 9rem) max(1.5rem, calc((100vw - 77rem) / 2)) 2.5rem;
+}
+.f-tagline {
+  max-width: 13ch;
+  font: 500 clamp(2.6rem, 7.4vw, 6.8rem)/0.98 var(--font-display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.f-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2.5rem;
+  margin-top: clamp(3.5rem, 10vh, 7rem);
+  line-height: 1.6;
+}
+.f-columns h2 {
+  margin-bottom: 0.6rem;
+  font: 600 0.8rem/1.5 var(--font-sans);
+  letter-spacing: 0.02em;
+}
+.f-columns a {
+  display: block;
+  width: fit-content;
+  padding-block: 0.2rem;
+  text-decoration: underline transparent 1.5px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.25s;
+}
+.f-columns a:hover {
+  text-decoration-color: currentColor;
+}
+.f-columns p > img {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline: -0.2rem;
+  filter: brightness(0);
+}
+.f-root a:focus-visible {
+  outline: 2px solid #090b12;
+  outline-offset: 3px;
+}
+.f-social {
+  display: flex;
+  gap: 0.6rem;
+}
+.f-columns .f-social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1.5px solid #090b12;
+  border-radius: 99px;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.f-columns .f-social a:hover {
+  background: #090b12;
+  color: #fff;
+}
+.f-mark {
+  width: 100%;
+  height: auto;
+  margin-top: clamp(3.5rem, 10vh, 7rem);
+  filter: brightness(0);
+}
+.f-legal {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 480px) {
+  .f-stage {
+    position: sticky;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
+    margin-bottom: -100vh;
+    margin-bottom: -100lvh;
+    background: var(--background);
+  }
+  .f-run {
+    height: 290svh;
+  }
+  .f-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+  }
+  .f-world {
+    clip-path: circle(0);
+    will-change: clip-path;
+  }
+  .f-row {
+    opacity: 1;
+    will-change: transform;
+  }
+  .f-flash {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: var(--foreground);
+  }
+
+  /* Same proportions as logo.svg: PRISMO, star, LAB. */
+  .f-logo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: max(1.5rem, calc((100vw - 77rem) / 2));
+  }
+  .f-logo img {
+    min-width: 0;
+    height: auto;
+    will-change: transform;
+  }
+  .f-prismo {
+    width: 57.6%;
+  }
+  .f-lab {
+    width: 29.4%;
+  }
+  .f-slot {
+    flex: none;
+    width: 4.5%;
+    aspect-ratio: 1;
+    margin-inline: 4.25%;
+  }
+  .light .f-logo img {
+    filter: brightness(0);
+  }
+
+  @media (max-aspect-ratio: 1) {
+    .f-logo {
+      flex-direction: column;
+    }
+    .f-prismo {
+      width: 100%;
+    }
+    .f-lab {
+      width: 51%;
+    }
+    .f-slot {
+      width: 15%;
+      margin: 9% 0;
+    }
+  }
+}
+
+/* Phones: the whole footer fits on one screen, clear of the navbar. */
+@media (max-width: 639px) {
+  .f-content {
+    justify-content: space-between;
+    padding-block: 6rem 1.25rem;
+  }
+  .f-tagline {
+    max-width: none;
+    font-size: clamp(2rem, 10vw, 3.2rem);
+  }
+  .f-columns {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.5rem 1rem;
+    margin-block: 1.5rem;
+    font-size: 0.95rem;
+  }
+  .f-columns > :nth-child(1) {
+    grid-area: 1 / 1;
+  }
+  .f-columns > :nth-child(2) {
+    grid-area: 1 / 2 / span 2;
+  }
+  .f-columns > :nth-child(3) {
+    grid-area: 2 / 1;
+  }
+  /* The same three lines already fill the background. */
+  .f-columns > :nth-child(4) {
+    display: none;
+  }
+  .f-columns h2 {
+    margin-bottom: 0.25rem;
+  }
+  .f-columns a {
+    padding-block: 0.45rem;
+  }
+  .f-columns .f-social {
+    gap: 0.35rem;
+  }
+  .f-columns .f-social a {
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+  }
+  .f-social svg {
+    width: 16px;
+  }
+  .f-mark {
+    margin-top: 0;
+  }
+  .f-legal {
+    margin-top: 0.9rem;
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 379px) {
+  .f-columns .f-social {
+    display: grid;
+    grid-template-columns: repeat(2, 2.6rem);
+  }
+}

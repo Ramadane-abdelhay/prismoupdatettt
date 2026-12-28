@@ -1,0 +1,294 @@
+/* The logo star, filled with the current background or text colour. */
+.star-mask {
+  display: inline-block;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: url("/images/symbol.svg") center / 200% no-repeat;
+}
+
+.n-root {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: 1.5rem 1.25rem;
+  pointer-events: none;
+  transition: padding 0.5s;
+}
+.n-root[data-scrolled] {
+  padding-block: 0.75rem;
+}
+.n-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 80rem;
+  height: 3.75rem;
+  margin-inline: auto;
+  padding-inline: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 1.875rem;
+  pointer-events: auto;
+  transition:
+    max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.5s,
+    background-color 0.4s,
+    border-color 0.4s,
+    color 0.2s;
+}
+.n-root[data-scrolled]:not([data-open]) .n-bar {
+  padding-inline: 1.1rem 0.5rem;
+  border-color: color-mix(in srgb, var(--foreground) 20%, transparent);
+  background: color-mix(in srgb, var(--background) 78%, transparent);
+  backdrop-filter: blur(24px);
+}
+.n-logo {
+  flex: none;
+}
+.n-logo img {
+  width: auto;
+  height: 1.5rem;
+  transition: filter 0.2s;
+}
+.n-links,
+.n-actions,
+.n-here {
+  display: none;
+}
+.n-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.75rem;
+  padding-inline: 1.1rem 0.9rem;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 99px;
+  font-size: 0.9rem;
+}
+.n-toggle-star {
+  display: grid;
+  width: 1.15rem;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.n-root[data-open] .n-toggle-star {
+  transform: rotate(180deg);
+}
+.n-root[data-open] .n-bar {
+  color: #090b12;
+}
+.n-root[data-open] .n-logo img {
+  filter: brightness(0);
+  transition-delay: 0.55s;
+}
+.n-root :focus-visible,
+.n-menu :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* The full-screen menu, cut out in the shape of the star. */
+.n-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6.75rem 1.75rem max(1.5rem, env(safe-area-inset-bottom));
+  color: #090b12;
+  background:
+    radial-gradient(circle at 82% 12%, #ffe66b, transparent 46%),
+    radial-gradient(circle at 12% 88%, #91f27c, transparent 42%),
+    linear-gradient(115deg, #6fd7ff 8%, #ab90ff 46%, #ff7dbd 72%, #ffb04d);
+  visibility: hidden;
+  transition:
+    clip-path 0.5s cubic-bezier(0.3, 0, 0.2, 1),
+    visibility 0s 0.5s;
+}
+.n-menu[data-open] {
+  visibility: visible;
+  transition:
+    clip-path 1.2s cubic-bezier(0.8, 0, 0.55, 1),
+    visibility 0s;
+}
+.n-menu nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  width: fit-content;
+  padding-block: 0.09em;
+  font: 500 clamp(2.9rem, min(15vw, 10.5svh), 6.5rem) / 1.05 var(--font-display);
+  letter-spacing: -0.045em;
+  opacity: 0;
+  transform: translate3d(0, 0.5em, 0);
+  transition:
+    opacity 0.45s,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.n-menu[data-open] nav a {
+  opacity: 1;
+  transform: none;
+}
+.n-menu nav .star-mask {
+  width: 0.5em;
+}
+.n-menu-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.n-menu-end > a {
+  padding-block: 0.6rem;
+}
+.n-menu .theme-switch {
+  border-color: #090b12 !important;
+  background: rgb(255 255 255 / 25%) !important;
+  box-shadow: none;
+}
+.n-menu .theme-switch-thumb {
+  background: #090b12 !important;
+}
+.n-menu .theme-switch > span {
+  color: #090b12;
+}
+.n-menu .theme-switch[aria-pressed="false"] > :nth-child(2),
+.n-menu .theme-switch[aria-pressed="true"] > :nth-child(3) {
+  color: #fff;
+}
+
+@media (min-width: 1120px) {
+  .n-bar {
+    overflow: hidden;
+    padding-inline: 1.5rem;
+  }
+  .n-root[data-scrolled]:not([data-open]) .n-bar {
+    padding-inline: 1.5rem;
+  }
+  .n-logo img {
+    height: 1.625rem;
+  }
+  .n-toggle,
+  .n-menu {
+    display: none;
+  }
+  .n-links {
+    position: absolute;
+    left: 50%;
+    display: grid;
+    grid-template-columns: repeat(5, 7.1rem);
+    margin-left: -17.75rem;
+  }
+  .n-links a {
+    padding-block: 0.8rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    transition: color 0.25s;
+  }
+  .n-links :is(a:hover, a[aria-current]) {
+    color: var(--foreground);
+  }
+  .n-links :focus-visible {
+    outline-offset: -4px;
+    border-radius: 99px;
+  }
+  .n-marker {
+    position: absolute;
+    bottom: -0.15rem;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 7.1rem;
+    pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .n-marker .star-mask {
+    width: 0.8rem;
+    background: var(--gradient-prism);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .n-actions {
+    position: absolute;
+    right: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .n-cta {
+    padding: 0.75rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
+    border-radius: 99px;
+    font-size: 0.75rem;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .n-cta:hover {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .n-here {
+    position: absolute;
+    right: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .n-here .star-mask {
+    width: 0.8rem;
+    background: var(--gradient-prism);
+  }
+  .n-links,
+  .n-actions,
+  .n-here {
+    transition: opacity 0.3s;
+  }
+
+  /* The pill. Hovering it or tabbing into it opens it again. */
+  .n-root[data-compact] .n-bar:not(:hover, :has(:focus-visible)) {
+    max-width: 22rem;
+    & :is(.n-links, .n-actions) {
+      opacity: 0;
+      pointer-events: none;
+      transition-duration: 0.12s;
+    }
+    & .n-here {
+      opacity: 1;
+      transition-delay: 0.2s;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n-bar,
+  .n-menu,
+  .n-menu[data-open],
+  .n-menu nav a,
+  .n-marker,
+  .n-marker .star-mask,
+  .n-toggle-star {
+    transition-duration: 0s;
+    transition-delay: 0s !important;
+  }
+}
+
+/* The spectrum is too pale to read at this size on a light page. */
+.light :is(.n-marker, .n-here) .star-mask {
+  background: var(--foreground);
+}
